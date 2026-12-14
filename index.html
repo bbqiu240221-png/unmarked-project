@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UniMarket - Student Exchange & Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">UniMarket</div>
+      <nav class="nav-links">
+        <a href="#marketplace">Marketplace</a>
+        <a href="#add-section">Add Item</a>
+        <a href="#market-gap">Market Gap</a>
+      </nav>
+      <button id="cart-btn" class="cart-btn" type="button">
+        Cart (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="marketplace" class="section">
+      <h1>Student Book & Study Gear Exchange</h1>
+      <p class="subtitle">Search and filter textbooks, lecture notes, and study supplies by university and trade type.</p>
+
+      <div class="filters-bar">
+        <input type="text" id="search-input" placeholder="Search by book or item name...">
+
+        <select id="university-filter">
+          <option value="all">All Universities</option>
+          <option value="University of Sulaimani">University of Sulaimani</option>
+          <option value="Salahaddin University">Salahaddin University</option>
+          <option value="Polytechnic University">Polytechnic University</option>
+        </select>
+
+        <select id="type-filter">
+          <option value="all">All Types</option>
+          <option value="Sell">Sell</option>
+          <option value="Swap">Swap</option>
+        </select>
+      </div>
+
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <section id="add-section" class="section box-card">
+      <h2>Add a New Book or Item</h2>
+      <form id="add-product-form" class="form-grid">
+        <input type="text" id="prod-title" placeholder="Book or item title" required>
+        <input type="number" id="prod-price" placeholder="Price in IQD (0 for swap)" min="0" required>
+        <select id="prod-university" required>
+          <option value="">Select university</option>
+          <option value="University of Sulaimani">University of Sulaimani</option>
+          <option value="Salahaddin University">Salahaddin University</option>
+          <option value="Polytechnic University">Polytechnic University</option>
+        </select>
+        <select id="prod-type" required>
+          <option value="Sell">Sell</option>
+          <option value="Swap">Swap</option>
+        </select>
+        <button type="submit" class="btn-primary">Add to Marketplace</button>
+      </form>
+    </section>
+
+    <section id="cart-section" class="section box-card">
+      <h2>Shopping Cart & Order Demo</h2>
+      <div id="cart-items">Your cart is empty.</div>
+      <div class="checkout-box">
+        <label for="pickup-method">Pickup / Delivery Method:</label>
+        <select id="pickup-method">
+          <option value="Campus Pickup (Free)">Campus Pickup (Free)</option>
+          <option value="City Delivery">City Delivery</option>
+        </select>
+        <button id="checkout-btn" class="btn-success" type="button">Complete Order (Demo)</button>
+      </div>
+      <div id="order-result" class="order-result"></div>
+    </section>
+
+    <section id="market-gap" class="section box-card">
+      <h2>Market Gap & Business Opportunity</h2>
+      <p>University students often end up with unused textbooks, lab kits, and study materials after finishing a course, while incoming students pay high prices for new ones. This platform enables affordable resale and peer-to-peer swapping within campus communities.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
